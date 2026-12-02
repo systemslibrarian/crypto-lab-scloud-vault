@@ -110,7 +110,7 @@ function stepOverview(): string {
       <span class="guide-phase-label">The goal</span>
       <h3>Two parties, one shared secret</h3>
       <p>A KEM lets a sender create a fresh shared secret and "wrap" it for a specific public key.
-         The owner of the matching secret key can "unwrap" it. Nobody else can.</p>
+         The owner of the matching secret key can "unwrap" it. A secure KEM aims to keep that shared secret hidden from observers.</p>
       <div class="formula">
         <span class="hl">KeyGen</span> → (public key, secret key)<br>
         <span class="hl">Encaps</span>(public key) → (ciphertext, shared secret K)<br>
@@ -118,13 +118,11 @@ function stepOverview(): string {
       </div>
       <div class="callout why">
         <span class="callout-title">Why a KEM and not just "encrypt the key"?</span>
-        A KEM bakes in the <strong>Fujisaki-Okamoto transform</strong>, which upgrades a basic
-        (IND-CPA) scheme into one safe against active attackers who tamper with ciphertexts
-        (IND-CCA2). You'll see exactly how in step 5.
+        Scloud+ uses a <strong>Fujisaki-Okamoto-style transform</strong> with a re-encryption check. The proposal analyzes chosen-ciphertext security under its assumptions. Step 5 illustrates the check on teaching inputs.
       </div>
       <p style="color:var(--text-muted)">We'll use toy parameters: dimension <code>n = 16</code>,
          modulus <code>q = 4096</code>, ternary secret weight <code>8</code>. Real Scloud+ uses
-         <code>n ≈ 600–1120</code> — same ideas, bigger numbers.</p>
+         <code>n ≈ 600–1120</code> in the cited paper. The browser also simplifies coding and serialization.</p>
     </div>`;
 }
 
@@ -244,7 +242,7 @@ function stepRecap(run: Run): string {
       </ol>
       <div class="callout ${ok ? 'good' : 'warn'}">
         <span class="callout-title">${ok ? '✓ Shared secret agreed' : '✗ Mismatch'}</span>
-        Everything above used the same real algorithm the other exhibits use — just with tiny numbers.
+        This walkthrough used the same teaching KEM as the later exhibits, with a tiny matrix dimension.
         Open the deeper exhibits to explore each piece (LWE, ternary secrets, BW₃₂, key sizes,
         performance, and how much Scloud+ has been reviewed).
       </div>

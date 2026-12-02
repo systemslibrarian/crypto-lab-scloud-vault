@@ -87,9 +87,7 @@ export function renderWhyUnstructured(container: HTMLElement): void {
       Both bets are defensible — they price <em>risk</em> and <em>time horizon</em> differently.
       If you need a fast, standardized scheme now and trust years of scrutiny, ML-KEM is the rational
       pick. If you're protecting secrets that must survive decades and unknown future math, paying for
-      the most conservative assumption (Scloud+ / FrodoKEM) is equally rational. Many real deployments
-      hedge by running <strong>both at once</strong> in a hybrid — which is exactly what the Scloud+
-      IETF draft proposes (ECDHE + Scloud+ together).
+      the most conservative assumption (Scloud+ / FrodoKEM) is equally rational. Hybrid key establishment can combine different assumptions. The individual Scloud+ TLS draft specifically pairs the KEM with classical ECDHE.
     </div>
 
     <h3>Being objective: what Scloud+ actually gives up</h3>

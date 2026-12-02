@@ -10,7 +10,7 @@ const SCLOUD: Ref[] = [
   { authors: 'Wang, Zheng, Zhao, Qiu, Zeng, Yuan, Mu, Wang', year: '2024', title: 'Scloud+: An Efficient LWE-based KEM Without Ring/Module Structure', venue: 'IACR ePrint 2024/1306 · SSR 2024', url: 'https://eprint.iacr.org/2024/1306' },
   { authors: 'Zheng, Wang, Fan, Zhao, Liu, Zhang', year: '2020', title: 'SCloud: Public Key Encryption and KEM Based on Learning With Errors (the original, predecessor of Scloud+)', venue: 'IACR ePrint 2020/095', url: 'https://eprint.iacr.org/2020/095' },
   { authors: 'Tian, Wei, Xu, Wang, Wang, Qiu, Yao, Zeng', year: '2025', title: 'Fast Scloud+: A Fast Hardware Implementation for the Unstructured LWE-based KEM', venue: 'IACR ePrint 2025/497', url: 'https://eprint.iacr.org/2025/497' },
-  { authors: 'Wang et al.', year: '2024', title: 'Post-quantum Hybrid ECDHE-Scloud+ Key Exchange for TLS 1.3', venue: 'IETF Internet-Draft (individual, not endorsed)', url: 'https://datatracker.ietf.org/doc/draft-wang-tls-hybrid-ecdh-scloud/' },
+  { authors: 'Wang and Wang', year: '2026', title: 'Post-quantum Hybrid ECDHE-Scloud+ Key Exchange for TLS 1.3, revision -02', venue: 'Individual Internet-Draft, first posted December 2025', url: 'https://www.ietf.org/archive/id/draft-wang-tls-hybrid-ecdh-scloud-02.html' },
 ];
 
 const STANDARDS: Ref[] = [

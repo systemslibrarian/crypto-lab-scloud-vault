@@ -1,14 +1,14 @@
 /**
  * Scloud+ Parameter Sets — ePrint 2024/1306 / SSR 2024 (Wang, Zheng, Zhao,
  * Qiu, Zeng, Yuan, Mu, Wang) and the IETF draft
- * draft-wang-tls-hybrid-ecdh-scloud-00.
+ * draft-wang-tls-hybrid-ecdh-scloud-02 (§3.4, Table 1).
  *
- * Every published number below is taken from the paper (Tables 2–8) or, for the
- * key/ciphertext sizes, from Table 1 of the IETF draft.
+ * Paper reference values include sizes, security estimates, failure rates and
+ * timings. Decapsulation-key sizes come from the TLS draft -02, Table 1.
  *
  * specSkBytes previously read 3168 / 31296 / 43088. Those are not Scloud+
  * figures at all: 3168 is ML-KEM-1024's decapsulation-key size, and 31296 /
- * 43088 are FrodoKEM-976 / -1344 secret-key sizes quoted in BITS. They have been
+ * 43088 are FrodoKEM-976 / -1344 secret-key sizes quoted in bytes. They have been
  * replaced with the decapsulation-key sizes the IETF draft actually lists.
  *
  * TWO kinds of numbers live here — keep them straight:
@@ -73,9 +73,9 @@ export interface SCloudParams {
   specSsBytes: number;
   /** Real lattice dimensions (m, n) from Table 2 */
   specMN: [number, number];
-  /** Estimated classical security in bits (hybrid attack — Table 4, the lowest) */
+  /** Minimum estimated classical cost in bits in paper Table 4 */
   classicalSec: number;
-  /** Estimated quantum security in bits (Table 4, lowest column) */
+  /** Minimum estimated quantum cost in bits in paper Table 4 */
   quantumSec: number;
   /** Decryption-failure-rate exponent: DFR ≈ 2^(-dfrLog2) (Table 4/5) */
   dfrLog2: number;

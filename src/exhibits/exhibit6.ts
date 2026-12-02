@@ -32,13 +32,10 @@ export function renderExhibit6(container: HTMLElement): void {
     <div id="cmp-pk" class="barchart"></div>
     <h3>Ciphertext size (bytes — smaller is better)</h3>
     <div id="cmp-ct" class="barchart"></div>
-    <div class="result-row src">Sources: Scloud+ &amp; FrodoKEM from ePrint 2024/1306 Tables 6–8;
-       ML-KEM from FIPS 203. The bars are drawn to scale.</div>
+    <div class="result-row src">Sources for these historical size comparisons: Scloud+ paper Tables 6 and 8, and FIPS 203 for ML-KEM. Table 8 uses the paper’s FrodoKEM variant. TLS draft -02 Table 1 quotes different FrodoKEM ciphertext lengths. The bars are drawn to scale.</div>
 
     <h3 style="margin-top:1.5rem">Structured vs unstructured lattices</h3>
-    <p>Where does the size difference come from? The public matrix <strong>A</strong>. ML-KEM's
-       matrix is <em>structured</em>: a tiny seed-row determines the rest, so it barely needs storing.
-       Scloud+/FrodoKEM use a fully random matrix — no shortcuts, nothing to exploit, but more to store.</p>
+    <p>All three regenerate the public matrix <strong>A</strong> from a short public seed. ML-KEM encodes a module vector of polynomials in its public key. Scloud+ and FrodoKEM encode matrices of unstructured LWE samples. The dimensions, coefficient representation and packing determine how many bytes the samples require.</p>
     <div id="lattice-viz" class="lattice-compare"></div>
 
     <div class="callout why">
@@ -93,7 +90,7 @@ export function renderExhibit6(container: HTMLElement): void {
       <div class="scenario"><span class="pick mlkem">ML-KEM</span><span class="case">A TLS server, phone, or smart card today — you need a standard, small keys, and high speed, and you trust the years of public review.</span></div>
       <div class="scenario"><span class="pick scloud">Scloud+</span><span class="case">You want the conservative unstructured assumption but FrodoKEM's ~10–21 KB keys are too big for your bandwidth/storage — and you can accept a newer, less-reviewed scheme (ideally in a hybrid).</span></div>
       <div class="scenario"><span class="pick frodo">FrodoKEM</span><span class="case">Long-term/state-secret confidentiality where maximum conservatism matters more than size or speed, and you want the most-studied unstructured option.</span></div>
-      <div class="scenario"><span class="pick scloud">Hybrid</span><span class="case">Highest assurance: run a structured scheme <em>and</em> an unstructured one together (e.g. ECDHE + Scloud+, as the IETF draft proposes) so a break in either alone isn't fatal.</span></div>
+      <div class="scenario"><span class="pick scloud">Hybrid</span><span class="case">The individual TLS draft proposes classical ECDHE combined with Scloud+. Security depends on how the protocol combines the two components.</span></div>
     </div>
   `;
 
@@ -168,8 +165,8 @@ function latticeCard(title: string, structured: boolean): string {
     }
   }
   const note = structured
-    ? 'One short row (a seed) generates every other row by rotation. Tiny to store — but that regularity is the algebraic structure attacks target.'
-    : 'Every entry is independent and random. Nothing to exploit, nothing to compress — so the key is large.';
+    ? 'Stylized view of shifts in polynomial multiplication. ML-KEM generates each matrix entry from the seed and entry indices. The drawn rows are illustrative.'
+    : 'Stylized view of unstructured LWE. Its public seed still expands to the matrix. The encoded sample matrix accounts for most of the public key size.';
   return `<div class="lattice-card">
     <h3>${title}</h3>
     <div class="lattice-grid" style="grid-template-columns:repeat(${N},1fr)">${cells}</div>

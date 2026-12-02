@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scloud+ Explorer — Post-Quantum Lattice KEM, Explained</title>
-  <meta name="description" content="Interactive, beginner-friendly browser demo of the Scloud+ post-quantum KEM (ePrint 2024/1306): unstructured LWE, ternary secrets, BW₃₂ lattice coding, a real Fujisaki-Okamoto transform, and honest comparisons to ML-KEM and FrodoKEM.">
+  <meta name="description" content="A browser KEM inspired by the Scloud+ proposal. Explore unstructured LWE, ternary secrets, BW₃₂-style coding and an FO-style check, with sourced size comparisons.">
 
   <!-- Anti-flash: read theme from localStorage BEFORE any paint -->
   <script>
@@ -257,12 +257,12 @@
     <header class="cl-hero">
       <div class="cl-hero-main">
         <h1 class="cl-hero-title">Scloud+</h1>
-        <p class="cl-hero-sub">Unstructured-LWE KEM · ePrint 2024/1306 · FO-transformed IND-CCA2</p>
-        <p class="cl-hero-desc">Run a real Scloud+ key exchange in your browser — KeyGen, Encaps and Decaps over unstructured LWE with ternary secrets, BW₃₂ Barnes-Wall lattice coding, and a genuine Fujisaki-Okamoto re-encryption check.</p>
+        <p class="cl-hero-sub">Unstructured LWE · Scloud+ proposal and teaching implementation</p>
+        <p class="cl-hero-desc">Run KeyGen, Encaps and Decaps in a Scloud+-inspired teaching KEM. It computes a shared secret in your browser using unstructured LWE and an FO-style re-encryption check. Its matrix expansion, coding and wire format differ from the published proposal.</p>
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">Quantum computers will break today's key exchange, so KEMs like Scloud+ must survive without relying on the ring structure that could hide a future weakness. Its lattice coding buys smaller keys than FrodoKEM at comparable strength.</p>
+        <p class="cl-hero-why-text">A sufficiently capable quantum computer would threaten classical RSA and elliptic-curve key establishment. Scloud+ explores unstructured LWE and uses lattice coding to reduce sizes in its published comparison with FrodoKEM.</p>
       </aside>
     </header>
 
@@ -272,7 +272,7 @@
       <p>The sections are ordered easiest → deepest. You don't need any math background to start.</p>
       <ol>
         <li><strong>The Big Picture</strong> — plain-English idea, no math.</li>
-        <li><strong>Guided Walkthrough</strong> — click through one full key exchange step by step.</li>
+        <li><strong>Guided Walkthrough</strong> — click through a teaching KEM round trip step by step.</li>
         <li><strong>Core exhibits</strong> — LWE, ternary secrets, BW₃₂, keygen, the FO transform.</li>
         <li><strong>Compare &amp; reflect</strong> — sizes, performance, and how much it's been reviewed.</li>
       </ol>
@@ -298,9 +298,9 @@
         <div class="reality-col">
           <h3>What This Demo <em>Is</em></h3>
           <ul>
-            <li>A faithful-but-simplified TypeScript implementation of the ePrint 2024/1306 ideas</li>
+            <li>A TypeScript teaching implementation inspired by ePrint 2024/1306</li>
             <li>Real SHAKE-256, SHA3-256 and SHA3-512 running in your browser (pure Keccak)</li>
-            <li>A genuine KEM round-trip: KeyGen → Encaps → Decaps with a real FO re-encryption check and implicit rejection</li>
+            <li>A computed KeyGen → Encaps → Decaps round trip with an FO-style re-encryption check and implicit rejection</li>
             <li>BW₃₂-style lattice coding with measurable error-correction radius</li>
           </ul>
         </div>

@@ -2,9 +2,9 @@
 
 ## What It Is
 
-Scloud+ Explorer is an interactive, **client-side** browser demo that teaches **Scloud+**, a post-quantum Key Encapsulation Mechanism (KEM) from China — ePrint 2024/1306 (Wang et al., Tsinghua / Huawei / PBC), also published at SSR 2024 and proposed as an IETF hybrid-TLS draft.
+Scloud+ Explorer is an interactive, **client-side** browser demo that teaches **Scloud+**, a post-quantum Key Encapsulation Mechanism (KEM) from China — ePrint 2024/1306 (Wang et al., Tsinghua / Huawei / PBC), presented at SSR 2024. The browser implements a teaching KEM inspired by that design.
 
-Scloud+ is a lattice-based KEM built on the **unstructured** Learning With Errors (LWE) problem, featuring **ternary secrets** with fixed Hamming weight, **centered-binomial** error, **Barnes-Wall BW₃₂ lattice coding** for error correction, and a real **Fujisaki-Okamoto transform** (with implicit rejection) for IND-CCA2 security.
+Scloud+ is a lattice-based KEM built on the **unstructured** Learning With Errors (LWE) problem, featuring **ternary secrets** with fixed Hamming weight, **centered-binomial** error, **Barnes-Wall BW₃₂ lattice coding** for error correction, and a **Fujisaki-Okamoto-style transform** with implicit rejection. The authors analyze chosen-ciphertext security for their proposal under stated assumptions.
 
 Every cryptographic primitive — SHA3-256/512, SHAKE-256, BW₃₂ encode/decode, ternary + binomial sampling, and the full KEM round-trip — is implemented in **pure TypeScript** with zero runtime dependencies, and runs entirely in your browser.
 
@@ -21,22 +21,22 @@ Every cryptographic primitive — SHA3-256/512, SHAKE-256, BW₃₂ encode/decod
 
 **[systemslibrarian.github.io/crypto-lab-scloud-vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/)**
 
-The demo is organized into twelve sections ordered easiest to deepest, from a plain-English "what is a KEM" explanation through the LWE core (`b = A·s + e mod q`), a ternary-secret visualizer, BW₃₂ lattice encode/decode with a measurable error-correction radius, full Scloud+-128/192/256 key generation, a real Encaps/Decaps round-trip with re-encryption check and tamper/implicit-rejection, to-scale comparisons against FrodoKEM and ML-KEM, a balanced unstructured-vs-structured analysis, live in-browser timing against published cycle counts, a transparency/review section, and primary-source references — no math background needed to start.
+The demo is organized into twelve sections ordered easiest to deepest, from a plain-English "what is a KEM" explanation through the LWE core (`b = A·s + e mod q`), a ternary-secret visualizer, BW₃₂ lattice encode/decode with a measurable error-correction radius, Scloud+-inspired key generation and an Encaps/Decaps round trip across three teaching presets with re-encryption check and tamper/implicit-rejection, to-scale comparisons against FrodoKEM and ML-KEM, a balanced unstructured-vs-structured analysis, live in-browser timing against published cycle counts, a transparency/review section, and primary-source references — no math background needed to start.
 
 ## What Can Go Wrong
 
 - **Confusing demo sizes with spec sizes** — the demo's full `n×32` matrices use simplified geometry and encoding, so their byte lengths are not official Scloud+ sizes; only the sourced spec sizes shown alongside reflect the proposal.
 - **Treating the implementation as constant-time** — it is not; a real KEM must avoid secret-dependent timing in sampling, decoding, and the FO comparison to resist side-channel attacks.
 - **Decryption failures** — LWE KEMs have a non-zero decryption-failure rate; parameters must bound it low enough that an attacker cannot exploit failures to recover the secret.
-- **Skipping the FO transform** — the raw LWE PKE is only CPA-secure; the Fujisaki-Okamoto transform with implicit rejection is what provides the IND-CCA2 security needed against active attackers.
+- **Skipping the FO transform** — the raw LWE PKE is only CPA-secure; the proposal uses an FO-style transform and analyzes IND-CCA security under its stated assumptions. The browser exercise illustrates the check.
 - **Less public cryptanalysis than ML-KEM** — Scloud+ is a newer, less-scrutinized proposal; the conservative case for unstructured lattices is a bet on assumptions, not a proof that structured lattices are broken.
 
 ## Real-World Usage
 
 - **Post-quantum key establishment** — lattice-based KEMs are the leading approach for replacing classical (RSA/ECDH) key exchange against "harvest-now, decrypt-later" adversaries.
-- **Hybrid TLS** — Scloud+ has been proposed as an IETF hybrid-TLS draft, combining a PQ KEM with a classical exchange so security holds if either component survives.
+- **Hybrid TLS** — An individual [TLS Internet-Draft](https://www.ietf.org/archive/id/draft-wang-tls-hybrid-ecdh-scloud-02.html) proposes combining Scloud+ with classical ECDHE.
 - **Conservative / unstructured-lattice deployments** — FrodoKEM-style unstructured-LWE KEMs are chosen by risk-averse deployments that prefer fewer algebraic-structure assumptions over speed and size.
-- **Standardization track** — Scloud+ sits in the academic and standardization pipeline (ePrint 2024/1306, SSR 2024, IETF draft), the same process that produced NIST FIPS 203 (ML-KEM).
+- **Standardization track** — Scloud+ was presented at SSR 2024. The subsequent NGCC submission has different parameters, as explained in the individual [SSH draft](https://datatracker.ietf.org/doc/draft-prabel-ssh-scloudplus-kex/). The separate individual TLS draft first appeared on December 31, 2025. ML-KEM came from the [NIST PQC process](https://csrc.nist.gov/projects/post-quantum-cryptography/post-quantum-cryptography-standardization) and is standardized in FIPS 203.
 
 ## How to Run Locally
 
@@ -59,7 +59,7 @@ npm run test:a11y   # WCAG 2 A/AA accessibility gate (Playwright)
 - **Keccak** is pinned to the published **FIPS-202 known-answer vectors** for SHA3-256/512 and SHAKE-128/256 (a wrong rotation offset or round constant would still look random but fail these).
 - **BW₃₂** is checked for noiseless round-trip on all 32 symbols, its error-correction radius, and the signed-peak decode property.
 - **Sampling** is checked for exact ternary Hamming weight and centered-binomial range/shape.
-- **KEM** is checked for KeyGen → Encaps → Decaps agreement (including the real Scloud+-128 params), that decapsulation reads the *actual* ciphertext, and that the FO transform performs **implicit rejection** on tampered ciphertexts.
+- **KEM** is checked for KeyGen → Encaps → Decaps agreement (including the Scloud+-128-inspired teaching preset), that decapsulation reads the *actual* ciphertext, and that the FO transform performs **implicit rejection** on tampered ciphertexts.
 
 ## Related Demos
 
@@ -80,8 +80,8 @@ Sections are ordered easiest → deepest; no math background needed to start.
 | 3 | The LWE Core | Interactive toy demo of `b = A·s + e mod q` |
 | 4 | Ternary Secret Visualizer | Fisher-Yates shuffle generating weight-n/2 ternary vectors |
 | 5 | BW₃₂ Lattice Coding | Encode / decode with noise and a measurable error-correction radius |
-| 6 | Key Generation | Full Scloud+-128/192/256 keygen; demo vs official sizes |
-| 7 | Encaps, Decaps & the FO Transform | Real round-trip with re-encryption check + tamper / implicit rejection |
+| 6 | Key Generation | Scloud+-inspired keygen; demo vs published reference sizes |
+| 7 | Encaps, Decaps & the FO Transform | Computed teaching round trip with re-encryption check and implicit rejection |
 | 8 | Scloud+ vs FrodoKEM vs ML-KEM | To-scale size bar charts, structured-vs-unstructured visual, real numbers |
 | 9 | Is the Conservative Bet Crazy? | Balanced analysis of unstructured vs structured lattices |
 | 10 | Performance | Live in-browser timing + real published cycle counts vs FrodoKEM |
@@ -90,7 +90,7 @@ Sections are ordered easiest → deepest; no math background needed to start.
 
 ## Accuracy notes
 
-- Official sizes, security levels, decryption-failure rates and cycle counts are taken **verbatim** from ePrint 2024/1306 (Tables 2–8) and the IETF draft.
+- The size charts and performance discussion use the cited Scloud+ paper and its FrodoKEM comparison. Scloud+ decapsulation-key byte counts come from the individual TLS draft -02, §3.4 Table 1. The paper’s estimated security and failure rates apply to its parameter sets. The later NGCC version and the browser code have separate parameter and encoding choices.
 - The structured-vs-unstructured discussion cites the actual Ideal-SVP cryptanalysis line (Biasse–Song 2016; Cramer–Ducas–Wesolowski 2017/2021; Ducas–Plançon–Wesolowski 2019) and recent module-lattice work (Ducas et al. 2025), and explains, with balance, why the conservative choice is rational without claiming ML-KEM is broken.
 
 ---

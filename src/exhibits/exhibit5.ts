@@ -12,14 +12,15 @@ import {
 import { ALL_PARAMS, getParams, SCloudParams } from '../crypto/params';
 import { bytesToHex, packIntegers } from '../crypto/utils';
 import { mountStages } from '../stages';
+import { bindKemOperation } from './kemOperation';
 
 export function renderExhibit5(container: HTMLElement): void {
   container.innerHTML = `
-    <p>The full round-trip with real parameters. Scloud+ wraps an IND-CPA encryption scheme in the
-       <strong>Fujisaki-Okamoto transform</strong> to get IND-CCA2 security. The key mechanism:
+    <p>Run a round trip in the Scloud+-inspired teaching KEM. The proposal uses an
+       <strong>FO-style transform</strong> and analyzes chosen-ciphertext security under stated assumptions. This exercise illustrates the check:
        on decapsulation the receiver <strong>re-encrypts</strong> the recovered message and checks it
        reproduces the ciphertext. If not, it returns a pseudo-random key (<em>implicit rejection</em>) —
-       never an error.</p>
+       instead of returning a reject flag through this example KEM interface.</p>
     <div class="btn-group">
       <select id="encaps-param-select" class="param-select" aria-label="Parameter set for encapsulation">
         ${ALL_PARAMS.map(p => `<option value="${p.securityLevel}">${p.name}</option>`).join('')}
@@ -27,6 +28,7 @@ export function renderExhibit5(container: HTMLElement): void {
       <button class="btn" id="encaps-run">▶ Run Encaps + Decaps</button>
       <button class="btn btn-danger" id="encaps-tamper">🔓 Tamper + Detect</button>
     </div>
+    <p id="encaps-status" class="sr-only" role="status"></p>
     <div id="encaps-output"></div>
   `;
 
@@ -34,12 +36,12 @@ export function renderExhibit5(container: HTMLElement): void {
   const runBtn = container.querySelector('#encaps-run') as HTMLButtonElement;
   const tamperBtn = container.querySelector('#encaps-tamper') as HTMLButtonElement;
   const output = container.querySelector('#encaps-output') as HTMLElement;
-  select.addEventListener('change', () => output.replaceChildren());
+  const status = container.querySelector('#encaps-status') as HTMLElement;
+  const runOperation = bindKemOperation(select, output, status, [runBtn, tamperBtn]);
 
-  async function run(tamper: boolean): Promise<void> {
+  const run = (tamper: boolean) => runOperation('Running the teaching KEM.', async isCurrent => {
     const level = parseInt(select.value) as 128 | 192 | 256;
     const params = getParams(level);
-    runBtn.disabled = tamperBtn.disabled = true;
 
     output.innerHTML = `<div id="ek-stages"></div><div id="ek-result"></div>`;
     const stagesEl = output.querySelector('#ek-stages') as HTMLElement;
@@ -89,9 +91,14 @@ export function renderExhibit5(container: HTMLElement): void {
       result.tamperDecaps = tamperDec;
     }
 
-    resultEl.innerHTML = renderResult(result, params, t1 - t0, tamper);
-    runBtn.disabled = tamperBtn.disabled = false;
-  }
+    if (isCurrent()) resultEl.innerHTML = renderResult(result, params, t1 - t0, tamper);
+    if (tamperDec) {
+      return tamperDec.reEncMatch
+        ? 'Modified ciphertext passed the re-encryption check.'
+        : 'Modified ciphertext failed the re-encryption check.';
+    }
+    return result.match ? 'Round trip complete. Shared secrets match.' : 'Round trip complete. Shared secrets differ.';
+  });
 
   runBtn.addEventListener('click', () => void run(false));
   tamperBtn.addEventListener('click', () => void run(true));
@@ -108,7 +115,7 @@ function foBranch(taken: 'accept' | 'reject'): string {
     <div class="fo-branch-card reject ${taken === 'reject' ? '' : 'dim'}">
       <h4>✗ Mismatch → IMPLICIT REJECT</h4>
       <div class="mono">ss = K(z ‖ C)</div>
-      <div class="note">Invalid/tampered — return a pseudo-random key from secret seed z. No error leaked.</div>
+      <div class="note">Return fallback key bytes from secret seed z and the received ciphertext. This branch does not emit a separate error value.</div>
     </div>
   </div>`;
 }
@@ -142,7 +149,7 @@ function renderResult(r: KEMRoundtripResult, params: SCloudParams, ms: number, s
   html += row('seed_A', r.seedA.substring(0, 32) + '…');
   html += row('Demo pk size', `${r.pkSize} bytes`);
   html += row('Demo ct size', `${r.ctSize} bytes`);
-  html += `<div class="result-row src">(demo sizes — official spec sizes are pk ${params.specPkBytes} / ct ${params.specCtBytes} bytes; see the comparison exhibit for why they differ)</div>`;
+  html += `<div class="result-row src">(demo sizes — paper reference sizes are pk ${params.specPkBytes} / ct ${params.specCtBytes} bytes; see the comparison exhibit for why they differ)</div>`;
   html += `<hr style="border-color:var(--border);margin:0.5rem 0">`;
   html += row('SS (encaps)', ssEncHex);
   html += `<div class="result-row"><span class="result-label">SS (decaps):</span> <span class="result-value ${matchCls}">${ssDecHex}</span></div>`;

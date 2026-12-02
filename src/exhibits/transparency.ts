@@ -37,10 +37,10 @@ export function renderTransparency(container: HTMLElement): void {
       </div>
       <div class="scrutiny-card scloud">
         <h3>Scloud+</h3>
-        <div class="sub">ePrint 2024/1306 · SSR 2024 · IETF draft (2024–)</div>
+        <div class="sub">SSR 2024 · Individual TLS draft (first posted December 2025)</div>
         ${reviewFact('Public process', 'published in 2024')}
         ${reviewFact('Independent analysis', 'limited; examples linked below')}
-        ${reviewFact('Standards-body review', 'individual IETF draft')}
+        ${reviewFact('Evaluation and integration', 'NGCC candidate and individual protocol drafts')}
         <ul>
           <li>Published as a research paper with a full security analysis <em>by its authors</em>.</li>
           <li>Has an individual IETF draft for hybrid TLS 1.3 — explicitly <em>not</em> endorsed by

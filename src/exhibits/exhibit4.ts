@@ -1,16 +1,17 @@
 /**
  * Exhibit 4: Key Generation
- * Full Scloud+-128 (default) keygen with real parameters.
+ * Generate keys for the browser teaching KEM.
  */
 
 import { keyGenStaged, serializePublicKey } from '../crypto/kem';
 import { SCloudParams, ALL_PARAMS, getParams } from '../crypto/params';
 import { bytesToHex, packIntegers } from '../crypto/utils';
 import { mountStages } from '../stages';
+import { bindKemOperation } from './kemOperation';
 
 export function renderExhibit4(container: HTMLElement): void {
   container.innerHTML = `
-    <p>Run full S-Cloud+ key generation with real parameter sets.
+    <p>Generate a key pair in the Scloud+-inspired teaching KEM. The preset names identify the published reference set for comparison.
        The matrix A is expanded here from a 32-byte seed via SHAKE-128 — a demo
        stand-in: Scloud+ expands a 128-bit <code>seed_A</code> with AES-128 in CTR
        mode (ePrint 2024/1306, "Matrix Generation and Multiplication"), and uses
@@ -23,19 +24,20 @@ export function renderExhibit4(container: HTMLElement): void {
       </select>
       <button class="btn" id="keygen-run">▶ Run KeyGen</button>
     </div>
+    <p id="keygen-status" class="sr-only" role="status"></p>
     <div id="keygen-output"></div>
   `;
 
   const select = container.querySelector('#keygen-param-select') as HTMLSelectElement;
   const runBtn = container.querySelector('#keygen-run') as HTMLButtonElement;
   const output = container.querySelector('#keygen-output') as HTMLElement;
-  select.addEventListener('change', () => output.replaceChildren());
+  const status = container.querySelector('#keygen-status') as HTMLElement;
+  const run = bindKemOperation(select, output, status, [runBtn]);
 
-  runBtn.addEventListener('click', async () => {
+  runBtn.addEventListener('click', () => void run('Generating teaching keys.', async isCurrent => {
     const level = parseInt(select.value) as 128 | 192 | 256;
     const params = getParams(level);
 
-    runBtn.disabled = true;
     output.innerHTML = `<div id="kg-stages"></div><div id="kg-result"></div>`;
     const stagesEl = output.querySelector('#kg-stages') as HTMLElement;
     const resultEl = output.querySelector('#kg-result') as HTMLElement;
@@ -57,9 +59,9 @@ export function renderExhibit4(container: HTMLElement): void {
     const sPacked = packIntegers(Array.from(sk.S).map(v => v + 1), 2);
     const skTotalSize = sPacked.length + pkBytes.length + 32 + 32;
 
-    resultEl.innerHTML = renderKeyGenResult(params, pk, sk, pkBytes, skTotalSize, t1 - t0);
-    runBtn.disabled = false;
-  });
+    if (isCurrent()) resultEl.innerHTML = renderKeyGenResult(params, pk, sk, pkBytes, skTotalSize, t1 - t0);
+    return 'Teaching keys generated.';
+  }));
 }
 
 function renderKeyGenResult(
@@ -100,8 +102,8 @@ function renderKeyGenResult(
       <div class="result-row"><span class="result-label">Time:</span> <span class="result-value">${ms.toFixed(0)} ms</span></div>
     </div>
     <div class="callout">
-      <span class="callout-title">Demo size vs official size</span>
-      This demo's public key is <strong>${pkBytes.length} bytes</strong>; the real ${params.name}
+      <span class="callout-title">Teaching size and published reference size</span>
+      This demo's public key is <strong>${pkBytes.length} bytes</strong>; the paper’s ${params.name}
       public key is <strong>${params.specPkBytes.toLocaleString()} bytes</strong> (paper Table 6).
       These differ because this teaching KEM is not the paper's byte format: it uses a full
       <code>${params.n}×32</code> matrix <code>B</code>, a simplified 32-column message geometry,

@@ -86,3 +86,45 @@ test('changing KEM parameters clears results from the previous set', async ({ pa
     await expect(output).toContainText('Scloud+-192', { timeout: 90_000 });
   }
 });
+
+test('teaching presets, published sizes and mathematical models stay separate', async ({ page }) => {
+  await page.goto('.');
+  await expect(page.locator('.cl-hero-desc')).toContainText('Scloud+-inspired teaching KEM');
+  await expect(page.locator('#exhibit-2')).toContainText('illustrates the check on teaching inputs');
+  await expect(page.locator('#exhibit-4')).toContainText('ties the primal model at 128');
+  await expect(page.locator('#exhibit-4')).toContainText('lowest quantum estimate for all three');
+  await expect(page.locator('#exhibit-8')).toContainText('All three regenerate the public matrix');
+  await expect(page.locator('#exhibit-8')).toContainText('seed and entry indices');
+  await expect(page.locator('#exhibit-11')).toContainText('first posted December 2025');
+});
+
+test('ordinary KEM actions keep keyboard focus and announce only the current result', async ({ page }) => {
+  await page.goto('.');
+  for (const [id, completion] of [
+    ['keygen', 'Teaching keys generated.'],
+    ['encaps', 'Round trip complete. Shared secrets match.'],
+  ]) {
+    const run = page.locator(`#${id}-run`);
+    const select = page.locator(`#${id}-param-select`);
+    const status = page.getByRole('status').and(page.locator(`#${id}-status`));
+    const output = page.locator(`#${id}-output`);
+
+    await run.focus();
+    await run.press('Enter');
+    await expect(run).toHaveAttribute('aria-disabled', 'true');
+    await expect(run).toBeFocused();
+    await select.selectOption('192');
+    await expect(output).toBeEmpty();
+    await expect(run).toBeEnabled({ timeout: 30_000 });
+    await expect(output).toBeEmpty();
+    await expect(status).toHaveText('Parameters changed. Start a new run.');
+
+    await run.focus();
+    await run.press('Enter');
+    await expect(status).toHaveText(completion, { timeout: 30_000 });
+    await expect(run).toBeFocused();
+    // 32 seed bytes plus a 896×32 matrix encoded with 12 bits per entry.
+    await expect(output).toContainText('43040 bytes');
+    await expect(output).toContainText(/11,?136/);
+  }
+});
