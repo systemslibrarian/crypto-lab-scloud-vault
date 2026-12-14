@@ -55,6 +55,32 @@ export function renderTransparency(container: HTMLElement): void {
       </div>
     </div>
 
+    <div class="callout warn" id="ngcc-status">
+      <span class="callout-title">NGCC public review of Scloud+ (status as of December 12, 2026)</span>
+      Scloud+ is a first-round candidate (<code>kem-35</code>) in China's Next-generation Commercial Cryptographic
+      Algorithms program (NGCC). The public evaluation tracker lists three findings against its
+      round-1 submission:
+      <ul style="margin:0.4rem 0 0.4rem 1.2rem">
+        <li><strong><code>kem-35-1</code> · High · confirmed side channel.</strong> In decapsulation, the time the
+            re-encryption step spends in its rejection sampler depends on the decrypted message. Timing
+            measurements on x86-64 AVX2 code at the 256-bit level recovered 12,743 of 13,024 secret
+            coefficients (97.8%) in about 26.4 minutes. Full key recovery was not demonstrated. The
+            256-, 384- and 512-bit sets use this sampler; the 128- and 192-bit sets do not. The
+            submitters confirmed the leak and proposed an oblivious sampler, but no revised code has
+            been reported.</li>
+        <li><strong><code>kem-35-2</code> · Medium · confirmed implementation flaw.</strong> If one SM3 hash
+            allocation fails, key generation can return a fixed, computable key pair, and
+            encapsulation or decapsulation a predictable shared secret. The AES and SHAKE builds are
+            not affected.</li>
+        <li><strong><code>kem-35-3</code> · Medium · proof gap, no attack shown.</strong> Without its Gaussian and
+            independence steps, the specification's bound no longer certifies the 2<sup>−512</sup>
+            decryption-failure target for Scloud+-512.</li>
+      </ul>
+      None of these breaks the LWE problem. They concern the NGCC submission, whose parameter sets
+      differ from the SSR 2024 version this lab teaches, and this lab's own code is not constant-time
+      either (see the Reality Check).
+    </div>
+
     <div class="callout good">
       <span class="callout-title">This is normal — not a red flag</span>
       <strong>Every</strong> trusted algorithm started here. ML-KEM was once brand-new and unproven

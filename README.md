@@ -21,12 +21,12 @@ Every cryptographic primitive — SHA3-256/512, SHAKE-256, BW₃₂ encode/decod
 
 **[systemslibrarian.github.io/crypto-lab-scloud-vault](https://systemslibrarian.github.io/crypto-lab-scloud-vault/)**
 
-The demo is organized into twelve sections ordered easiest to deepest, from a plain-English "what is a KEM" explanation through the LWE core (`b = A·s + e mod q`), a ternary-secret visualizer, BW₃₂ lattice encode/decode with a measurable error-correction radius, Scloud+-inspired key generation and an Encaps/Decaps round trip across three teaching presets with re-encryption check and tamper/implicit-rejection, to-scale comparisons against FrodoKEM and ML-KEM, a balanced unstructured-vs-structured analysis, live in-browser timing against published cycle counts, a transparency/review section, and primary-source references — no math background needed to start.
+The demo is organized into twelve sections ordered easiest to deepest, from a plain-English "what is a KEM" explanation through the LWE core (`b = A·s + e mod q`), a ternary-secret visualizer, BW₃₂ lattice encode/decode with a measurable error-correction radius, Scloud+-inspired key generation and an Encaps/Decaps round trip across three teaching presets with re-encryption check and tamper/implicit-rejection, to-scale comparisons against FrodoKEM and ML-KEM with a computed structured-vs-unstructured matrix panel, a balanced unstructured-vs-structured analysis, live in-browser timing against published cycle counts, a transparency/review section, and primary-source references — no math background needed to start.
 
 ## What Can Go Wrong
 
 - **Confusing demo sizes with spec sizes** — the demo's full `n×32` matrices use simplified geometry and encoding, so their byte lengths are not official Scloud+ sizes; only the sourced spec sizes shown alongside reflect the proposal.
-- **Treating the implementation as constant-time** — it is not; a real KEM must avoid secret-dependent timing in sampling, decoding, and the FO comparison to resist side-channel attacks.
+- **Treating the implementation as constant-time** — it is not; a real KEM must avoid secret-dependent timing in sampling, decoding, and the FO comparison to resist side-channel attacks. The confirmed NGCC round-1 finding kem-35-1 (secret-dependent timing in the submitted code's re-encryption sampler) is a live example.
 - **Decryption failures** — LWE KEMs have a non-zero decryption-failure rate; parameters must bound it low enough that an attacker cannot exploit failures to recover the secret.
 - **Skipping the FO transform** — the raw LWE PKE is only CPA-secure; the proposal uses an FO-style transform and analyzes IND-CCA security under its stated assumptions. The browser exercise illustrates the check.
 - **Less public cryptanalysis than ML-KEM** — Scloud+ is a newer, less-scrutinized proposal; the conservative case for unstructured lattices is a bet on assumptions, not a proof that structured lattices are broken.
@@ -60,6 +60,7 @@ npm run test:a11y   # WCAG 2 A/AA accessibility gate (Playwright)
 - **BW₃₂** is checked for noiseless round-trip on all 32 symbols, its error-correction radius, and the signed-peak decode property.
 - **Sampling** is checked for exact ternary Hamming weight and centered-binomial range/shape.
 - **KEM** is checked for KeyGen → Encaps → Decaps agreement (including the Scloud+-128-inspired teaching preset), that decapsulation reads the *actual* ciphertext, and that the FO transform performs **implicit rejection** on tampered ciphertexts.
+- **Structure panel** is checked against the mathematics: each toy block times a vector equals schoolbook multiplication in Z_q[X]/(X^n+1) (including X·X^(n−1) = −1, at n = 8 and at ML-KEM's n = 256), the drawn Scloud+ corner equals the KEM's own `generateMatrixA` for the displayed seed, and each check is run against a broken implementation (cyclic instead of negacyclic, a circulant stand-in for A, a hardcoded share count) to show it fails.
 
 ## Related Demos
 
@@ -82,15 +83,16 @@ Sections are ordered easiest → deepest; no math background needed to start.
 | 5 | BW₃₂ Lattice Coding | Encode / decode with noise and a measurable error-correction radius |
 | 6 | Key Generation | Scloud+-inspired keygen; demo vs published reference sizes |
 | 7 | Encaps, Decaps & the FO Transform | Computed teaching round trip with re-encryption check and implicit rejection |
-| 8 | Scloud+ vs FrodoKEM vs ML-KEM | To-scale size bar charts, structured-vs-unstructured visual, real numbers |
+| 8 | Scloud+ vs FrodoKEM vs ML-KEM | To-scale size bar charts; a computed panel comparing a corner of this lab's own matrix A with a toy negacyclic module matrix, where picking a cell outlines every cell set by the same random number |
 | 9 | Is the Conservative Bet Crazy? | Balanced analysis of unstructured vs structured lattices |
 | 10 | Performance | Live in-browser timing + real published cycle counts vs FrodoKEM |
-| 11 | Transparency & Review | How much public scrutiny Scloud+ vs ML-KEM has had, and why it matters |
+| 11 | Transparency & Review | How much public scrutiny Scloud+ vs ML-KEM has had, why it matters, and the NGCC round-1 findings against the Scloud+ submission |
 | 12 | References & Further Reading | Primary sources for every claim |
 
 ## Accuracy notes
 
 - The size charts and performance discussion use the cited Scloud+ paper and its FrodoKEM comparison. Scloud+ decapsulation-key byte counts come from the individual TLS draft -02, §3.4 Table 1. The paper’s estimated security and failure rates apply to its parameter sets. The later NGCC version and the browser code have separate parameter and encoding choices.
+- The structure panel's toy module matrix keeps ML-KEM's modulus (3329) and ring rule (X^n = −1) with n = 8 so the pattern is visible, and samples plain coefficients; ML-KEM itself samples each matrix entry in the NTT domain from the seed and entry indices. The left matrix is this lab's own A, expanded with SHAKE-128 where the paper uses AES-128-CTR.
 - The structured-vs-unstructured discussion cites the actual Ideal-SVP cryptanalysis line (Biasse–Song 2016; Cramer–Ducas–Wesolowski 2017/2021; Ducas–Plançon–Wesolowski 2019) and recent module-lattice work (Ducas et al. 2025), and explains, with balance, why the conservative choice is rational without claiming ML-KEM is broken.
 
 ---

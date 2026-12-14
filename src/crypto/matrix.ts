@@ -24,39 +24,48 @@ import { SCloudParams } from './params';
  * A[i] = SHAKE-128(seed || i) squeezed to produce n entries.
  */
 export function generateMatrixA(seed: Uint8Array, params: SCloudParams): Int32Array[] {
+  const A: Int32Array[] = new Array(params.n);
+  for (let i = 0; i < params.n; i++) A[i] = generateMatrixARow(seed, i, params);
+  return A;
+}
+
+/**
+ * Row i of A: SHAKE-128(seed || i) parsed into n entries mod q.
+ *
+ * This is the ONLY place A's entries are made. `generateMatrixA` calls it for
+ * every row, and the structure panel in the comparison exhibit calls it for the
+ * rows it draws, so the corner a reader inspects is the KEM's own matrix and not
+ * a second generator that could drift from it.
+ */
+export function generateMatrixARow(seed: Uint8Array, i: number, params: SCloudParams): Int32Array {
   const { n, q, logQ } = params;
-  const A: Int32Array[] = new Array(n);
 
   // Bytes needed per row: n entries × logQ bits, rounded up
   const bytesPerRow = Math.ceil((n * logQ) / 8) + 16; // extra margin
 
-  for (let i = 0; i < n; i++) {
-    // Expand seed || row_index via SHAKE-128
-    const input = new Uint8Array(seed.length + 2);
-    input.set(seed);
-    input[seed.length] = i & 0xFF;
-    input[seed.length + 1] = (i >> 8) & 0xFF;
+  // Expand seed || row_index via SHAKE-128
+  const input = new Uint8Array(seed.length + 2);
+  input.set(seed);
+  input[seed.length] = i & 0xFF;
+  input[seed.length + 1] = (i >> 8) & 0xFF;
 
-    const expanded = shake128(input, bytesPerRow);
-    const row = new Int32Array(n);
+  const expanded = shake128(input, bytesPerRow);
+  const row = new Int32Array(n);
 
-    // Parse entries from the expanded bytes
-    let bitPos = 0;
-    for (let j = 0; j < n; j++) {
-      let val = 0;
-      for (let b = 0; b < logQ; b++) {
-        const byteIdx = bitPos >> 3;
-        const bitIdx = bitPos & 7;
-        val |= ((expanded[byteIdx] >> bitIdx) & 1) << b;
-        bitPos++;
-      }
-      row[j] = val % q;
+  // Parse entries from the expanded bytes
+  let bitPos = 0;
+  for (let j = 0; j < n; j++) {
+    let val = 0;
+    for (let b = 0; b < logQ; b++) {
+      const byteIdx = bitPos >> 3;
+      const bitIdx = bitPos & 7;
+      val |= ((expanded[byteIdx] >> bitIdx) & 1) << b;
+      bitPos++;
     }
-
-    A[i] = row;
+    row[j] = val % q;
   }
 
-  return A;
+  return row;
 }
 
 /**

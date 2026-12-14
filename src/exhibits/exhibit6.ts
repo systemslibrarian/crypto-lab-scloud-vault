@@ -1,10 +1,12 @@
 /**
  * Exhibit: Scloud+ vs FrodoKEM vs ML-KEM
- * Real published sizes (bar charts + table), a structured-vs-unstructured
- * lattice visual, and the cryptanalytic reason Scloud+ avoids ring structure.
+ * Real published sizes (bar charts + table), a computed structured-vs-unstructured
+ * matrix panel (structurePanel.ts), and the cryptanalytic reason Scloud+ avoids
+ * ring structure.
  */
 
 import { ALL_PARAMS, getParams, FRODO_REF, MLKEM_REF } from '../crypto/params';
+import { renderStructurePanel } from './structurePanel';
 
 export function renderExhibit6(container: HTMLElement): void {
   container.innerHTML = `
@@ -36,7 +38,7 @@ export function renderExhibit6(container: HTMLElement): void {
 
     <h3 style="margin-top:1.5rem">Structured vs unstructured lattices</h3>
     <p>All three regenerate the public matrix <strong>A</strong> from a short public seed. ML-KEM encodes a module vector of polynomials in its public key. Scloud+ and FrodoKEM encode matrices of unstructured LWE samples. The dimensions, coefficient representation and packing determine how many bytes the samples require.</p>
-    <div id="lattice-viz" class="lattice-compare"></div>
+    <div id="lattice-viz" class="structure-panel"></div>
 
     <div class="callout why">
       <span class="callout-title">Why would anyone avoid the structure?</span>
@@ -120,12 +122,13 @@ export function renderExhibit6(container: HTMLElement): void {
     const pctCt = Math.round((s.specCtBytes / f.ct) * 100);
     pkEl.innerHTML += `<div class="result-row src">Scloud+ public key is ${pctPk}% of FrodoKEM's — and ${(s.specPkBytes / m.pk).toFixed(0)}× ML-KEM's.</div>`;
     ctEl.innerHTML += `<div class="result-row src">Scloud+ ciphertext is ${pctCt}% of FrodoKEM's — and ${(s.specCtBytes / m.ct).toFixed(0)}× ML-KEM's.</div>`;
-
-    vizEl.innerHTML = latticeCard('Structured (ML-KEM)', true) + latticeCard('Unstructured (Scloud+ / Frodo)', false);
   }
 
   levelSel.addEventListener('change', draw);
   draw();
+  // The structure panel does not follow the level select: it always shows the
+  // 128-bit A, so redrawing the size bars never resets a reader's selection.
+  renderStructurePanel(vizEl);
 }
 
 interface Bar { name: string; val: number; cls: string; }
@@ -147,29 +150,4 @@ function barChart(bars: Bar[]): string {
       <div class="bar-track"><div class="bar-fill ${b.cls} ${small ? 'small' : ''}" style="width:${pct}%">${inner}</div>${outer}</div>
     </div>`;
   }).join('');
-}
-
-function latticeCard(title: string, structured: boolean): string {
-  const N = 8;
-  let cells = '';
-  // structured: each row is a cyclic shift of the first → visually banded.
-  // unstructured: every cell independent → visually random.
-  const firstRow: number[] = [];
-  for (let j = 0; j < N; j++) firstRow.push(((j * 53 + 17) % 67) / 67);
-  for (let i = 0; i < N; i++) {
-    for (let j = 0; j < N; j++) {
-      const t = structured ? firstRow[(j - i + N) % N] : ((i * 131 + j * 71 + 29) % 67) / 67;
-      const c = Math.round(40 + t * 150);
-      const col = structured ? `rgb(${40 + Math.round(t * 60)},${c},${Math.round(c * 1.3)})` : `rgb(${c},${Math.round(c * 0.7)},${Math.round(120 + t * 80)})`;
-      cells += `<div class="lattice-cell" style="background:${col}"></div>`;
-    }
-  }
-  const note = structured
-    ? 'Stylized view of shifts in polynomial multiplication. ML-KEM generates each matrix entry from the seed and entry indices. The drawn rows are illustrative.'
-    : 'Stylized view of unstructured LWE. Its public seed still expands to the matrix. The encoded sample matrix accounts for most of the public key size.';
-  return `<div class="lattice-card">
-    <h3>${title}</h3>
-    <div class="lattice-grid" style="grid-template-columns:repeat(${N},1fr)">${cells}</div>
-    <div class="lattice-note">${note}</div>
-  </div>`;
 }

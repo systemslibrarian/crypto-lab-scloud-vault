@@ -23,6 +23,8 @@ const STANDARDS: Ref[] = [
 
 // Independent cryptanalysis OF Scloud+ — early, but it has begun.
 const SCLOUD_ATTACKS: Ref[] = [
+  { authors: 'NGCC public evaluation', year: '2026', title: 'Scloud+ (kem-35) round-1 findings: re-encryption timing leak, SM3 failure handling, Scloud+-512 failure-rate proof gap', venue: 'ngcc.dev evaluation tracker', url: 'https://ngcc.dev/reports/kem-35.html' },
+  { authors: 'Saarinen, Ding', year: '2026', title: 'NGCC Round 1: Independent Report on the First Two Months of Public Evaluation in the NGCC Algorithms Program', venue: 'IACR ePrint 2026/3132', url: 'https://eprint.iacr.org/2026/3132' },
   { authors: 'Bai, Huang, Duan, Hu', year: '2025', title: 'Efficient Key Recovery via Correlation Power Analysis on Scloud+ (a side-channel attack on an unprotected implementation — not a break of the math)', venue: 'IACR ePrint 2025/721', url: 'https://eprint.iacr.org/2025/721' },
 ];
 

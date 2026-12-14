@@ -936,9 +936,37 @@ code, pre {
 @media (max-width: 640px) { .lattice-compare { grid-template-columns: 1fr; } }
 .lattice-card { background: var(--bg-code); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
 .lattice-card h3 { font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--text); }
-.lattice-grid { display: grid; gap: 2px; margin: 0.5rem 0; }
-.lattice-cell { aspect-ratio: 1; border-radius: 2px; }
 .lattice-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+/* Structure panel (exhibit 8): two computed matrices, a shared readout. */
+.structure-panel { margin: 1rem 0 1.25rem; }
+.structure-card h4 { font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--text); }
+.structure-name { font-weight: 700; }
+.structure-name.scloud { color: var(--accent); }
+.structure-name.mlkem { color: var(--badge-success-text); }
+.structure-canvas {
+  width: 100%;
+  max-width: 264px;
+  margin: 0.6rem 0;
+  border-radius: 4px;
+  cursor: crosshair;
+}
+.structure-canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.structure-canvas canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.structure-count { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+.structure-controls { align-items: center; margin-top: 0.25rem; }
+.structure-seed { font-size: 0.8rem; color: var(--text-muted); }
+.structure-seed code { font-family: var(--font-mono); color: var(--text); }
+.structure-readout {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+  color: var(--text);
+  min-height: 2.6rem;
+}
 .struct-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; }
 .struct-legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
 .legend-swatch { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }

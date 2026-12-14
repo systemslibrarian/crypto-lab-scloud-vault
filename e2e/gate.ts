@@ -849,6 +849,22 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#cmp-pk')).not.toBeEmpty();
   await scanAt('KEM comparison redrawn at the 256-bit level');
 
+  // The structure panel: a cell picked on each matrix by keyboard, the only
+  // states that paint the selection outline and fill the readout, then a reseed.
+  await expect(page.locator('#structure-readout')).toHaveText('No cell selected yet.');
+  await page.locator('#structure-scloud').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#structure-readout')).toContainText('Scloud+, row 1, column 2');
+  await scanAt('structure panel, a Scloud+ cell selected by keyboard');
+  await page.locator('#structure-module').focus();
+  await page.keyboard.press('End');
+  await expect(page.locator('#structure-readout')).toContainText('negated');
+  await scanAt('structure panel, a wrapped toy-module cell selected by keyboard');
+  const seedBefore = await page.locator('#lattice-viz').getAttribute('data-seed');
+  await page.click('#structure-reseed');
+  await expect(page.locator('#lattice-viz')).not.toHaveAttribute('data-seed', seedBefore ?? '');
+  await scanAt('structure panel reseeded');
+
   // ── Exhibit 10: the live benchmark ──────────────────────────────────────
   await page.click('#bm-run');
   await expect(page.locator('#bm-live .bar-row').first()).toBeVisible({ timeout: 300_000 });
