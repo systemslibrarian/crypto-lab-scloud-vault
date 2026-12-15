@@ -66,6 +66,7 @@ npm run test:a11y   # WCAG 2 A/AA accessibility gate (Playwright)
 
 - [crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) — FrodoKEM, the canonical unstructured-LWE KEM that Scloud+ is benchmarked against.
 - [MAMBA-Frost panels in crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel) — a third plain-LWE KEM, whose error comes from public dithered quantization instead of sampled noise, shown beside Frodo's sampled-error histogram.
+- [MAMBA-Frost conformance check in crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance) — runs the NGCC kem-20 submission's own code in the browser and compares it with the official test vectors and the authors' deployment builds.
 - [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the standardized structured (module-lattice) KEM.
 - [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) — HQC, a code-based KEM offering a different post-quantum hardness assumption.
 - [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece, the conservative code-based KEM with decades of scrutiny.
