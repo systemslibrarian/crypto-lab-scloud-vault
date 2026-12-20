@@ -48,9 +48,9 @@ export function renderWhyUnstructured(container: HTMLElement): void {
               unstructured assumptions for long-term confidentiality, and <strong>FrodoKEM</strong>
               (US/EU) makes the exact same bet. Scloud+ is in well-established company.</li>
           <li><strong>"Harvest now, decrypt later."</strong> Adversaries can record encrypted traffic
-              today. Quantum computers already exist. A future machine powerful and reliable enough
-              to compromise the recorded key exchange could expose that traffic while a 30-year
-              secret still matters. That is a reason to plan the transition now.</li>
+              today. Quantum computers already exist. Fault tolerance keeps errors in check. Q-Day for this
+              exchange would mean a quantum computer could compromise it at real key sizes. A 30-year
+              secret might still matter then. That is a reason to plan the transition now.</li>
         </ul>
       </div>
       <div class="scrutiny-card mlkem">
