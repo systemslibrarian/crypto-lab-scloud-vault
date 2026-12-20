@@ -13,7 +13,7 @@
 
 export const GLOSSARY: Record<string, string> = {
   'post-quantum': 'Cryptography designed to stay secure against future quantum computers.',
-  'quantum computer': 'A machine that, at large scale, would break today’s RSA and elliptic-curve crypto via Shor’s algorithm.',
+  'quantum computer': 'Quantum computers already exist. A cryptographically relevant one could run long calculations reliably enough to break widely used public-key systems such as RSA.',
   'KEM': 'Key Encapsulation Mechanism — a secure “handshake” that lets two parties agree on a shared secret key over an open channel.',
   'LWE': 'Learning With Errors — the hard problem these schemes rest on: recover a secret from noisy linear equations. Believed hard even for quantum computers.',
   'lattice': 'A regular grid of points in high-dimensional space. Hard geometry problems on lattices are the basis of post-quantum security.',
