@@ -1,0 +1,58 @@
+{
+  "checkedUtc": "2026-12-21T11:51:36.733166+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL9065",
+      "catalogRowAtCheck": 9331,
+      "doi": "10.1007/978-3-031-87541-0_7",
+      "crossrefDoi": "10.1007/978-3-031-87541-0_7",
+      "title": "Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure",
+      "crossrefTitle": [
+        "$$\\text {Scloud}^+$$: An Efficient LWE-Based KEM Without Ring/Module Structure"
+      ],
+      "authors": [
+        "Anyu Wang",
+        "Zhongxiang Zheng",
+        "Chunhuan Zhao",
+        "Zhiyuan Qiu",
+        "Guang Zeng",
+        "Ye Yuan",
+        "Changchun Mu",
+        "Xiaoyun Wang"
+      ],
+      "year": 2025,
+      "publisher": "Springer Nature Switzerland",
+      "venue": "Security Standardisation Research (SSR 2024)",
+      "crossrefPages": "147-174",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-031-87541-0_7",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-031-87541-0_7",
+      "editionNote": "The SSR 2024 proceedings chapter was published online in April 2025. Catalog CL9065 is the 2024 ePrint 2024/1306 entry; page count and full byline belong to their respective editions. The visible title normalizes Crossref’s LaTeX markup. No PDF equivalence or teaching-KEM conformance is certified."
+    },
+    {
+      "catalogId": "CL11472",
+      "catalogRowAtCheck": 35038,
+      "doi": "10.6028/NIST.FIPS.202",
+      "crossrefDoi": "10.6028/nist.fips.202",
+      "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "crossrefTitle": [
+        "SHA-3 standard :"
+      ],
+      "crossrefSubtitle": [
+        "permutation-based hash and extendable-output functions"
+      ],
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "crossrefAuthors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
+      "note": null
+    }
+  ]
+}

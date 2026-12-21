@@ -102,3 +102,14 @@ Sections are ordered easiest → deepest; no math background needed to start.
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Scloud+ construction publication.** Anyu Wang et al. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), published 2025, pp. 147–174. [doi:10.1007/978-3-031-87541-0_7](https://doi.org/10.1007/978-3-031-87541-0_7). The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped.
+- **SHA-3 and SHAKE functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the hash and extendable-output functions used by the implementation.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
