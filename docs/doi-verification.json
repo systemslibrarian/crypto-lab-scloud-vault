@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T11:51:36.733166+00:00",
+  "checkedUtc": "2026-12-22T03:46:05.594879+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -53,6 +53,83 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
       "note": null
+    },
+    {
+      "doi": "10.1007/s00145-011-9114-1",
+      "title": "Secure Integration of Asymmetric and Symmetric Encryption Schemes",
+      "authors": [
+        "Eiichiro Fujisaki",
+        "Tatsuaki Okamoto"
+      ],
+      "editors": [],
+      "year": 2013,
+      "publisher": "Springer Science and Business Media LLC",
+      "citation": "Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26, pp. 80–101, 2013.",
+      "officialSource": "https://link.springer.com/article/10.1007/s00145-011-9114-1",
+      "catalogId": "CL16488",
+      "checkedUtc": "2026-12-22T03:46:05.594096+00:00",
+      "crossrefDoi": "10.1007/s00145-011-9114-1",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/s00145-011-9114-1",
+      "editionNote": "Journal volume/citation year is 2013; first online publication and Crossref issued date are 2 December 2011. This journal treatment is distinct from the earlier conference version.",
+      "catalogRowAtCheck": 41420,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.203",
+      "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "editors": [],
+      "year": 2024,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "citation": "National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024.",
+      "officialSource": "https://csrc.nist.gov/pubs/fips/203/final",
+      "catalogId": "CL11489",
+      "checkedUtc": "2026-12-22T03:46:05.594854+00:00",
+      "crossrefDoi": "10.6028/nist.fips.203",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
+      "catalogRowAtCheck": 35055,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:46:05.594875+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/978-3-031-87541-0_7",
+        "catalogId": "CL9065",
+        "catalogRowAtCheck": 9331,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Catalog title and DOI identify the Scloud+ work; 2024 is its ePrint/event year, while the cited SSR chapter was published in 2025. No report/chapter PDF equivalence claim.",
+        "selectionReason": "The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.202",
+        "catalogId": "CL11472",
+        "catalogRowAtCheck": 35038,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "Defining standard for the hash and extendable-output functions used by the implementation."
+      },
+      {
+        "doi": "10.1007/s00145-011-9114-1",
+        "catalogId": "CL16488",
+        "catalogRowAtCheck": 41420,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation."
+      },
+      {
+        "doi": "10.6028/NIST.FIPS.203",
+        "catalogId": "CL11489",
+        "catalogRowAtCheck": 35055,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The defining ML-KEM standard for the existing structured-versus-unstructured KEM comparison. ML-KEM is the comparison construction, not the Scloud+ algorithm implemented here."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog work DOI readings for encryption implementations and stated comparison/extension paths. Original constructions, security proofs and normative standards selected for explicit roles. No cryptanalytic or hardness research; existing policy and scientific acceptance records remain unchanged."
 }

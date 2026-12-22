@@ -14,5 +14,21 @@
     "catalogId": "CL11472",
     "checkedUtc": "2026-12-21",
     "note": "Defining standard for the hash and extendable-output functions used by the implementation."
+  },
+  {
+    "label": "Fujisaki–Okamoto conversion background",
+    "citation": "Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26, pp. 80–101, 2013.",
+    "doi": "10.1007/s00145-011-9114-1",
+    "catalogId": "CL16488",
+    "checkedUtc": "2026-12-22",
+    "note": "The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation."
+  },
+  {
+    "label": "ML-KEM comparison specification",
+    "citation": "National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024.",
+    "doi": "10.6028/NIST.FIPS.203",
+    "catalogId": "CL11489",
+    "checkedUtc": "2026-12-22",
+    "note": "The defining ML-KEM standard for the existing structured-versus-unstructured KEM comparison. ML-KEM is the comparison construction, not the Scloud+ algorithm implemented here."
   }
 ]
