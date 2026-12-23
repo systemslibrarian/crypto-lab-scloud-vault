@@ -261,7 +261,12 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // The lab mounts its whole page from `src/main.ts`, so a navigation that
   // resolves proves nothing.
   await expect(page.locator('.exhibit')).toHaveCount(EXHIBITS.length);
-  await expect(page.locator('.toc-link')).toHaveCount(EXHIBITS.length);
+  // The exhibit strip reaches every exhibit: one link each, named by its title
+  // alone (the two-digit number is aria-hidden), pointing at that exhibit.
+  for (const e of EXHIBITS) {
+    await expect(page.locator(`.exhibit-strip-item[href="#exhibit-${e.n}"]`)).toHaveAccessibleName(e.title);
+  }
+  await expect(page.locator('.exhibit-strip-item')).toHaveCount(EXHIBITS.length);
 
   // ── Every shipped exhibit default: which are open, which are unrendered ──
   for (const e of EXHIBITS) {
@@ -895,11 +900,11 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#glossary-tip')).not.toHaveClass(/visible/);
   await scanAt('glossary tooltip dismissed');
 
-  // ── The scrolled page: `#back-to-top` and the TOC scroll-spy ────────────
+  // ── The scrolled page: `#back-to-top` and the strip's scroll-spy ────────
   await page.evaluate(() => window.scrollTo({ top: 3000, behavior: 'instant' as ScrollBehavior }));
   await expect(page.locator('#back-to-top')).toHaveClass(/visible/);
-  await expect(page.locator('.toc-link.active')).toHaveCount(1);
-  await scanAt('scrolled down, back-to-top shown and the TOC spy active');
+  await expect(page.locator('.exhibit-strip-item[aria-current="true"]')).toHaveCount(1);
+  await scanAt('scrolled down, back-to-top shown and the strip spy marking one exhibit');
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior }));
   await expect(page.locator('#back-to-top')).not.toHaveClass(/visible/);
 

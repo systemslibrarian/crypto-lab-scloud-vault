@@ -26,7 +26,7 @@ import {
  * benchmark measured in the browser; every step of the guided walkthrough
  * including both ends where a nav button is inactive, and its Reset; the
  * glossary tooltip opened by KEYBOARD FOCUS and dismissed; the scrolled page,
- * where `#back-to-top` and the TOC scroll-spy appear; and Collapse-all followed
+ * where `#back-to-top` and the exhibit strip's scroll-spy appear; and Collapse-all followed
  * by Expand-all. Every one of those states is scanned, in both themes, at
  * desktop and phone width.
  *

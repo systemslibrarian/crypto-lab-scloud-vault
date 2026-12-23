@@ -1,7 +1,7 @@
 /**
  * Navigation aids (additive, theme-colored via CSS variables):
  *   - a thin reading-progress bar at the very top
- *   - scroll-spy that highlights the current section in the existing TOC
+ *   - scroll-spy that marks the current exhibit in the exhibit strip (aria-current)
  *   - a "back to top" button that appears once you scroll down
  *
  * All elements are created here so index.html stays minimal.
@@ -48,16 +48,19 @@ export function initNav(): void {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // ── Scroll-spy on the TOC ──
+  // ── Scroll-spy on the exhibit strip ──
   const links = new Map<string, HTMLElement>();
-  document.querySelectorAll<HTMLElement>('.toc-link').forEach(a => {
+  document.querySelectorAll<HTMLElement>('.exhibit-strip-item').forEach(a => {
     const href = a.getAttribute('href');
     if (href?.startsWith('#')) links.set(href.slice(1), a);
   });
   if (!links.size) return;
 
   const setActive = (id: string): void => {
-    links.forEach((a, key) => a.classList.toggle('active', key === id));
+    links.forEach((a, key) => {
+      if (key === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
   };
 
   const sections = Array.from(document.querySelectorAll<HTMLElement>('.exhibit'));

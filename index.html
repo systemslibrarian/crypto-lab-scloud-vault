@@ -253,6 +253,8 @@
 </script>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <!-- One content column: the exhibits, then Further reading, Related demos and the footer -->
+  <div class="page-column">
   <main class="container" id="main-content">
     <header class="cl-hero">
       <div class="cl-hero-main">
@@ -278,10 +280,9 @@
       </ol>
     </section>
 
-    <!-- Table of contents -->
-    <nav class="toc" aria-label="Sections">
-      <h2>Contents</h2>
-      <div id="toc-grid" class="toc-grid"></div>
+    <!-- Exhibit strip: one numbered link per exhibit, filled by src/main.ts from its EXHIBITS list -->
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list" id="exhibit-strip-list"></ol>
     </nav>
 
     <div class="expand-controls">
@@ -376,16 +377,12 @@
 <!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
-    <p>Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/">crypto-lab-frodo-vault</a>,
-      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel">MAMBA-Frost: quantization error beside Frodo's sampled noise</a>,
-      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance">MAMBA-Frost: byte-for-byte conformance check of the submitted kem-20 code</a>,
-      <a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">crypto-lab-kyber-vault</a>,
-      <a href="https://systemslibrarian.github.io/crypto-lab-hqc-vault/">crypto-lab-hqc-vault</a>,
-      <a href="https://systemslibrarian.github.io/crypto-lab-mceliece-gate/">crypto-lab-mceliece-gate</a>,
-      <a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">crypto-lab-pq-families</a></p>
+    <p class="footer-links">Also in Frodo Vault:
+      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel">MAMBA-Frost: quantization error beside Frodo's sampled noise</a> ·
+      <a href="https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance">MAMBA-Frost: byte-for-byte conformance check of the submitted kem-20 code</a></p>
     <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
   </footer>
+  </div>
 
   <script type="module" src="/src/main.ts"></script>
 </body>

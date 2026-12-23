@@ -156,10 +156,13 @@ code, pre {
 }
 
 /* ── Main Layout ────────────────────── */
-.container {
+/* One content column holds <main> (`.container`) and, after it, Further
+   reading, Related demos and the footer, so all of them share the same left
+   and right edges. The hero's own margin and padding open the page. */
+.page-column {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 0 1.5rem;
 }
 
 .intro {
@@ -237,6 +240,8 @@ code, pre {
   background: var(--bg-card);
   border-radius: var(--radius);
   margin-bottom: 2rem;
+  /* A strip link lands the exhibit's header just under the sticky top bar. */
+  scroll-margin-top: 5rem;
 }
 
 .exhibit-header {
@@ -675,17 +680,6 @@ code, pre {
   line-height: 1.7;
 }
 
-/* ── Footer ─────────────────────────── */
-.scripture-footer {
-  border-top: 1px solid var(--border);
-  text-align: center;
-  padding: 2rem 1.5rem;
-  color: var(--text-muted);
-  font-style: italic;
-  font-size: 0.9rem;
-  margin-top: 3rem;
-}
-
 /* ── Loading Spinner ────────────────── */
 .spinner {
   display: inline-block;
@@ -703,8 +697,8 @@ code, pre {
 
 /* ── Responsive ─────────────────────── */
 @media (max-width: 768px) {
-  .container {
-    padding: 1rem;
+  .page-column {
+    padding: 0 1rem;
   }
 
   .exhibit-body {
@@ -794,34 +788,64 @@ code, pre {
 .start-here ol { margin: 0.25rem 0 0 1.2rem; color: var(--text-muted); }
 .start-here li { margin-bottom: 0.2rem; }
 
-.toc {
+/* The exhibit strip. --strip-line is the cell boundary, mapped to the lab's
+   control-border colour: 3.91:1 on the page, 3.58:1 on a cell and 3.16:1 on a
+   hovered cell. Each cell draws its own top and left line; the list draws the
+   right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
   background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1rem 1.25rem;
-  margin: 0 0 2rem;
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-.toc h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 0.75rem; }
-.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.4rem 1rem; }
-.toc-link {
-  display: flex; align-items: baseline; gap: 0.5rem;
-  padding: 0.3rem 0.4rem; border-radius: 6px; color: var(--text);
-  font-size: 0.9rem; text-decoration: none;
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--bg-card)); color: var(--text); text-decoration: none; }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+/* Twelve exhibits: one row of twelve would squeeze titles such as
+   "Encapsulation, Decapsulation & the FO Transform" into cells narrower than
+   their longest word, so a desktop shows two rows of six equal cells. */
+@media (min-width: 761px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
-.toc-link:hover { background: var(--bg-card-alt); text-decoration: none; }
-.toc-num {
-  flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--accent); color: var(--on-accent); font-size: 0.72rem; font-weight: 700;
-  display: inline-flex; align-items: center; justify-content: center;
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
-.toc-badge {
-  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px;
-  padding: 1px 6px; border-radius: 10px; margin-left: auto; flex-shrink: 0;
-  background: var(--bg-card-alt); color: var(--text-muted); align-self: center;
-}
-.toc-badge.beginner { background: rgba(63,185,80,0.15); color: var(--badge-success-text); }
 
-.expand-controls { display: flex; gap: 0.5rem; margin: -0.5rem 0 1.5rem; }
+.expand-controls { display: flex; gap: 0.5rem; margin: 0 0 1.5rem; }
 
 /* difficulty pill on exhibit headers */
 .level-pill {
@@ -880,8 +904,8 @@ code, pre {
   font-size: 0.78rem; font-weight: 700;
 }
 .guide-dot.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-/* The three other faint-tint pills in this stylesheet (`.toc-badge.beginner`,
-   `.level-pill.beginner`, `.level-pill.core`) all take their ink from
+/* The two other faint-tint pills in this stylesheet (`.level-pill.beginner`,
+   `.level-pill.core`) both take their ink from
    `--badge-*-text`, the token defined for a semantic word sitting on its own
    tint. This one was left on the raw `--success`, and the tint literal
    `rgba(63,185,80,.2)` is the DARK theme's green in both themes: over the light
@@ -1111,13 +1135,6 @@ code, pre {
 }
 #back-to-top:hover { background: var(--bg-card-alt); border-color: var(--accent); }
 
-/* ── TOC scroll-spy active state ──────────────────── */
-.toc-link.active {
-  background: var(--bg-card-alt);
-  box-shadow: inset 3px 0 0 var(--accent);
-}
-.toc-link.active span:not(.toc-num):not(.toc-badge) { color: var(--accent); }
-
 /* ── P3: comparison summary chips + scenarios ─────── */
 .summary-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 1rem; }
 .summary-chip {
@@ -1206,7 +1223,7 @@ code, pre {
    and #ffffff in light, where `--success` is the darker #1a7f37 (5.02:1). */
 .stage-item.done .dot { border-color: var(--success); background: var(--success); color: var(--on-fill); animation: none; }
 
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border);}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
@@ -1222,19 +1239,40 @@ code, pre {
   .cl-hero-main { flex-basis: auto; min-width: 0; }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── The end of the page: Further reading, Related demos, the verse ── */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--bg-card);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+/* Links set inside running text keep an underline: colour alone does not set
+   them apart from the text around them (WCAG 1.4.1). */
+#further-reading a,
+.scripture-footer a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

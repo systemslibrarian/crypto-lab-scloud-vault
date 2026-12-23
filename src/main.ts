@@ -45,15 +45,12 @@ const EXHIBITS: ExhibitDef[] = [
 const slug = (s: string) =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-// ── Table of contents ──────────────────────────────
-const tocGrid = document.getElementById('toc-grid')!;
-tocGrid.innerHTML = EXHIBITS.map((e, i) => {
-  const badge = e.level === 'beginner'
-    ? '<span class="toc-badge beginner">start</span>'
-    : e.level === 'core' ? '<span class="toc-badge">core</span>' : '';
-  return `<a class="toc-link" href="#exhibit-${i + 1}">
-    <span class="toc-num">${i + 1}</span><span>${e.title}</span>${badge}</a>`;
-}).join('');
+// ── Exhibit strip: one numbered link per exhibit ───
+// The two-digit number is aria-hidden, so each link is named by its title alone.
+const strip = document.getElementById('exhibit-strip-list')!;
+strip.innerHTML = EXHIBITS.map((e, i) =>
+  `<li><a class="exhibit-strip-item" href="#exhibit-${i + 1}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${e.title}</a></li>`
+).join('');
 
 // ── Exhibits ───────────────────────────────────────
 const container = document.getElementById('exhibits')!;

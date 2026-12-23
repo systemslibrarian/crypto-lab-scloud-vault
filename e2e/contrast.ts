@@ -9,8 +9,8 @@ import type { Page } from '@playwright/test';
  *  - text over a surface axe declines to resolve — a gradient, an `rgba()` over
  *    an unknown backdrop, or a `color-mix()`. This page has both kinds. The
  *    hero aside is `background: color-mix(in oklab, var(--accent) 6%,
- *    transparent)`, and the guided walkthrough's progress dots, the TOC level
- *    pills and the `.toc-badge` are translucent literal tints
+ *    transparent)`, and the guided walkthrough's progress dots and the
+ *    exhibit level pills are translucent literal tints
  *    (`rgba(63,185,80,.2)` and friends) laid over a card that is itself over
  *    the page. axe files every one of those under `incomplete`, which is not
  *    the array a violations-only gate reads — and one of them, the `.done`
@@ -622,8 +622,8 @@ export async function auditContrast(page: Page, within = 'body *'): Promise<Cont
      * lab hides was enumerated and measured by hand rather than assumed.
      *
      * What this lab hides is a closed set and every member of it was checked:
-     * the `.exhibit-number` badge that repeats the number already in the TOC
-     * link beside it, the `.toggle-icon` (the ▶/▼ whose state is carried by the
+     * the `.exhibit-number` badge that repeats the number already in the
+     * exhibit strip, the `.toggle-icon` (the ▶/▼ whose state is carried by the
      * header's `aria-expanded`), `#reading-progress`, the shared header's two
      * SVG marks, and the `.bw32-cell` divs inside the three `role="img"` heat
      * grids. Only the last of those carries a glyph rather than a repeat of
