@@ -91,6 +91,74 @@
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.203",
       "catalogRowAtCheck": 35055,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "catalogId": "CL197",
+      "doi": "10.62056/ayivom2hd",
+      "title": "FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism",
+      "authors": [
+        "Lewis Glabush",
+        "Patrick Longa",
+        "Michael Naehrig",
+        "Chris Peikert",
+        "Douglas Stebila",
+        "Fernando Virdia"
+      ],
+      "year": 2025,
+      "venue": "IACR Communications in Cryptology 2(3)",
+      "citation": "Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology 2(3), 2025.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.62056/ayivom2hd",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author Lewis Glabush matched the Master Catalog row (ePrint 2025/1861). The note was checked against the OpenAlex abstract."
+    },
+    {
+      "catalogId": "CL13417",
+      "doi": "10.1007/978-3-030-17259-6_19",
+      "title": "Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes",
+      "authors": [
+        "Jan-Pieter D'Anvers",
+        "Qian Guo",
+        "Thomas Johansson",
+        "Alexander Nilsson",
+        "Frederik Vercauteren",
+        "Ingrid Verbauwhede"
+      ],
+      "year": 2019,
+      "venue": "Public-Key Cryptography (PKC 2019), pp. 565–598",
+      "citation": "Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-17259-6_19",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author Jan-Pieter D'Anvers matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (chosen ciphertext attack, key recovery) and the failure-boosting warning the lab's BW₃₂ explainer already makes."
+    },
+    {
+      "catalogId": "EP2021-0216",
+      "doi": "10.1007/978-3-030-84245-1_24",
+      "title": "How to Meet Ternary LWE Keys",
+      "authors": [
+        "Alexander May"
+      ],
+      "year": 2021,
+      "venue": "Advances in Cryptology – CRYPTO 2021, pp. 701–731",
+      "citation": "Alexander May. How to Meet Ternary LWE Keys. Advances in Cryptology (CRYPTO), 2021, pp. 701–731.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-84245-1_24",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author Alexander May matched the Master Catalog row (ePrint 2021/216). OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (meet-in-the-middle attack) and the citation the lab's Ternary Secret Visualizer already makes."
+    },
+    {
+      "catalogId": "CL9660",
+      "doi": "10.1007/978-3-030-56880-1_13",
+      "title": "A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM",
+      "authors": [
+        "Qian Guo",
+        "Thomas Johansson",
+        "Alexander Nilsson"
+      ],
+      "year": 2020,
+      "venue": "Advances in Cryptology – CRYPTO 2020, pp. 359–386",
+      "citation": "Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359–386.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-56880-1_13",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "DOI, title, year and first author Qian Guo matched the Master Catalog row (ePrint 2020/743). OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (constant-time implementation, decapsulation) and the lab's own statement that its code is not constant-time."
     }
   ],
   "catalogSelection": {
@@ -131,5 +199,7 @@
       }
     ]
   },
-  "enrichmentScope": "Minimum-four catalog work DOI readings for encryption implementations and stated comparison/extension paths. Original constructions, security proofs and normative standards selected for explicit roles. No cryptanalytic or hardness research; existing policy and scientific acceptance records remain unchanged."
+  "enrichmentScope": "Minimum-four catalog work DOI readings for encryption implementations and stated comparison/extension paths. Original constructions, security proofs and normative standards selected for explicit roles. No cryptanalytic or hardness research; existing policy and scientific acceptance records remain unchanged.",
+  "researchPassUtc": "2026-12-23",
+  "researchPassScope": "Research and attack papers added to Further reading, each checked against its OpenAlex record (title, year, first author) and the Master Catalog row; notes limited to the OpenAlex abstract, or to the title, the OpenAlex keywords and the lab's own text where OpenAlex has no abstract. The earlier scope and enrichmentScope statements describe the previous pass only."
 }

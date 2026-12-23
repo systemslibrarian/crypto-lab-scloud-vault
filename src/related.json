@@ -1,0 +1,7 @@
+[
+  { "id": "frodo-vault", "title": "Frodo Vault" },
+  { "id": "kyber-vault", "title": "Kyber Vault" },
+  { "id": "hqc-vault", "title": "HQC Vault" },
+  { "id": "mceliece-gate", "title": "McEliece Gate" },
+  { "id": "pq-families", "title": "PQ Families" }
+]

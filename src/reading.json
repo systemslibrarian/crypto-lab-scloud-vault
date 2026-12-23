@@ -8,12 +8,12 @@
     "note": "The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped."
   },
   {
-    "label": "SHA-3 and SHAKE functions",
-    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
-    "doi": "10.6028/NIST.FIPS.202",
-    "catalogId": "CL11472",
-    "checkedUtc": "2026-12-21",
-    "note": "Defining standard for the hash and extendable-output functions used by the implementation."
+    "label": "FrodoKEM, the unstructured-LWE comparison KEM",
+    "citation": "Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology 2(3), 2025.",
+    "doi": "10.62056/ayivom2hd",
+    "catalogId": "CL197",
+    "checkedUtc": "2026-12-23",
+    "note": "Describes FrodoKEM, a conservative KEM family built on generic, unstructured lattices as an alternative to structured schemes such as ML-KEM, which reaches IND-CCA security through a variant of the Fujisaki-Okamoto transform: the scheme that the BW₃₂ explainer and the Scloud+ vs FrodoKEM vs ML-KEM exhibit measure Scloud+ against."
   },
   {
     "label": "Fujisaki–Okamoto conversion background",
@@ -22,6 +22,38 @@
     "catalogId": "CL16488",
     "checkedUtc": "2026-12-22",
     "note": "The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation."
+  },
+  {
+    "label": "Decryption-failure attacks on lattice KEMs",
+    "citation": "Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598.",
+    "doi": "10.1007/978-3-030-17259-6_19",
+    "catalogId": "CL13417",
+    "checkedUtc": "2026-12-23",
+    "note": "Turns decryption failures into key-recovery attacks on lattice-based schemes that are secure against chosen-ciphertext attacks: the attack behind the BW₃₂ explainer's warning that the failure rate must be astronomically small, where the noise slider pushes the error past the correction radius and the decoding fails."
+  },
+  {
+    "label": "Meet-in-the-middle attack on ternary LWE keys",
+    "citation": "Alexander May. How to Meet Ternary LWE Keys. Advances in Cryptology (CRYPTO), 2021, pp. 701–731.",
+    "doi": "10.1007/978-3-030-84245-1_24",
+    "catalogId": "EP2021-0216",
+    "checkedUtc": "2026-12-23",
+    "note": "A meet-in-the-middle key search aimed at LWE secrets with ternary entries, the attack the Ternary Secret Visualizer cites when it explains why ternary secrets are not a free lunch and why Scloud+ fixes their weight at n/2 rather than making them sparser."
+  },
+  {
+    "label": "Timing attack on Fujisaki-Okamoto decapsulation",
+    "citation": "Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359–386.",
+    "doi": "10.1007/978-3-030-56880-1_13",
+    "catalogId": "CL9660",
+    "checkedUtc": "2026-12-23",
+    "note": "A key-recovery timing attack on post-quantum schemes that use the Fujisaki-Okamoto transformation, applied to FrodoKEM: why a real implementation must run the re-encryption check of the Encapsulation, Decapsulation & the FO Transform exhibit in constant time, which this browser code does not claim, and background for the timing finding kem-35-1 under Transparency & Review."
+  },
+  {
+    "label": "SHA-3 and SHAKE functions",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "Defining standard for the hash and extendable-output functions used by the implementation."
   },
   {
     "label": "ML-KEM comparison specification",

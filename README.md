@@ -62,16 +62,6 @@ npm run test:a11y   # WCAG 2 A/AA accessibility gate (Playwright)
 - **KEM** is checked for KeyGen → Encaps → Decaps agreement (including the Scloud+-128-inspired teaching preset), that decapsulation reads the *actual* ciphertext, and that the FO transform performs **implicit rejection** on tampered ciphertexts.
 - **Structure panel** is checked against the mathematics: each toy block times a vector equals schoolbook multiplication in Z_q[X]/(X^n+1) (including X·X^(n−1) = −1, at n = 8 and at ML-KEM's n = 256), the drawn Scloud+ corner equals the KEM's own `generateMatrixA` for the displayed seed, and each check is run against a broken implementation (cyclic instead of negacyclic, a circulant stand-in for A, a hardcoded share count) to show it fails.
 
-## Related Demos
-
-- [crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/) — FrodoKEM, the canonical unstructured-LWE KEM that Scloud+ is benchmarked against.
-- [MAMBA-Frost panels in crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel) — a third plain-LWE KEM, whose error comes from public dithered quantization instead of sampled noise, shown beside Frodo's sampled-error histogram.
-- [MAMBA-Frost conformance check in crypto-lab-frodo-vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance) — runs the NGCC kem-20 submission's own code in the browser and compares it with the official test vectors and the authors' deployment builds.
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — ML-KEM (FIPS 203), the standardized structured (module-lattice) KEM.
-- [crypto-lab-hqc-vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/) — HQC, a code-based KEM offering a different post-quantum hardness assumption.
-- [crypto-lab-mceliece-gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/) — Classic McEliece, the conservative code-based KEM with decades of scrutiny.
-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — overview of the five post-quantum families and where lattice KEMs fit among them.
-
 ## What You'll See
 
 Sections are ordered easiest → deepest; no math background needed to start.
@@ -107,11 +97,29 @@ Sections are ordered easiest → deepest; no math background needed to start.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Scloud+ construction publication.** Anyu Wang et al. Scloud+: An Efficient LWE-Based KEM Without Ring/Module Structure. Security Standardisation Research (SSR 2024), published 2025, pp. 147–174. [doi:10.1007/978-3-031-87541-0_7](https://doi.org/10.1007/978-3-031-87541-0_7). The proceedings edition corresponding to the report named by the lab. Later submissions and this teaching implementation are separately scoped.
-- **SHA-3 and SHAKE functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the hash and extendable-output functions used by the implementation.
+- **FrodoKEM, the unstructured-LWE comparison KEM.** Lewis Glabush, Patrick Longa, Michael Naehrig, Chris Peikert, Douglas Stebila and Fernando Virdia. FrodoKEM: A CCA-Secure Learning With Errors Key Encapsulation Mechanism. IACR Communications in Cryptology 2(3), 2025. [doi:10.62056/ayivom2hd](https://doi.org/10.62056/ayivom2hd). Describes FrodoKEM, a conservative KEM family built on generic, unstructured lattices as an alternative to structured schemes such as ML-KEM, which reaches IND-CCA security through a variant of the Fujisaki-Okamoto transform: the scheme that the BW₃₂ explainer and the Scloud+ vs FrodoKEM vs ML-KEM exhibit measure Scloud+ against.
 - **Fujisaki–Okamoto conversion background.** Eiichiro Fujisaki, Tatsuaki Okamoto. Secure Integration of Asymmetric and Symmetric Encryption Schemes. Journal of Cryptology 26, pp. 80–101, 2013. [doi:10.1007/s00145-011-9114-1](https://doi.org/10.1007/s00145-011-9114-1). The journal treatment of the Fujisaki–Okamoto conversion supplies background for the KEM’s stated FO-style design. The Scloud+ specification separately fixes its hashes, encodings and implicit-rejection details; this paper alone is not a proof of the teaching adaptation.
+- **Decryption-failure attacks on lattice KEMs.** Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598. [doi:10.1007/978-3-030-17259-6_19](https://doi.org/10.1007/978-3-030-17259-6_19). Turns decryption failures into key-recovery attacks on lattice-based schemes that are secure against chosen-ciphertext attacks: the attack behind the BW₃₂ explainer's warning that the failure rate must be astronomically small, where the noise slider pushes the error past the correction radius and the decoding fails.
+- **Meet-in-the-middle attack on ternary LWE keys.** Alexander May. How to Meet Ternary LWE Keys. Advances in Cryptology (CRYPTO), 2021, pp. 701–731. [doi:10.1007/978-3-030-84245-1_24](https://doi.org/10.1007/978-3-030-84245-1_24). A meet-in-the-middle key search aimed at LWE secrets with ternary entries, the attack the Ternary Secret Visualizer cites when it explains why ternary secrets are not a free lunch and why Scloud+ fixes their weight at n/2 rather than making them sparser.
+- **Timing attack on Fujisaki-Okamoto decapsulation.** Qian Guo, Thomas Johansson and Alexander Nilsson. A Key-Recovery Timing Attack on Post-quantum Primitives Using the Fujisaki-Okamoto Transformation and Its Application on FrodoKEM. Advances in Cryptology (CRYPTO), 2020, pp. 359–386. [doi:10.1007/978-3-030-56880-1_13](https://doi.org/10.1007/978-3-030-56880-1_13). A key-recovery timing attack on post-quantum schemes that use the Fujisaki-Okamoto transformation, applied to FrodoKEM: why a real implementation must run the re-encryption check of the Encapsulation, Decapsulation & the FO Transform exhibit in constant time, which this browser code does not claim, and background for the timing finding kem-35-1 under Transparency & Review.
+- **SHA-3 and SHAKE functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). Defining standard for the hash and extendable-output functions used by the implementation.
 - **ML-KEM comparison specification.** National Institute of Standards and Technology (US). Module-Lattice-Based Key-Encapsulation Mechanism Standard. FIPS 203, NIST, 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The defining ML-KEM standard for the existing structured-versus-unstructured KEM comparison. ML-KEM is the comparison construction, not the Scloud+ algorithm implemented here.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Frodo Vault](https://systemslibrarian.github.io/crypto-lab-frodo-vault/)
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [HQC Vault](https://systemslibrarian.github.io/crypto-lab-hqc-vault/)
+- [McEliece Gate](https://systemslibrarian.github.io/crypto-lab-mceliece-gate/)
+- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
