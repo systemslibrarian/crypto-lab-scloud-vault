@@ -128,7 +128,7 @@
       "citation": "Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019, pp. 565–598.",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-17259-6_19",
       "checkedUtc": "2026-12-23",
-      "catalogIdentityStatus": "DOI, title, year and first author Jan-Pieter D'Anvers matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (chosen ciphertext attack, key recovery) and the failure-boosting warning the lab's BW₃₂ explainer already makes."
+      "catalogIdentityStatus": "DOI, title, year and first author Jan-Pieter D'Anvers matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note keeps to the title, the OpenAlex keywords (chosen ciphertext attack, key recovery) and the failure-boosting warning the lab's BW₃₂ explainer already makes. Rechecked 2026-12-23: the OpenAlex abstract of the related preprint by three of the same authors (https://api.openalex.org/works/W2907980953, 'On the impact of decryption failures on the security of LWE/LWR based schemes', ePrint 2018/1089, which the lab's References exhibit lists under PKC 2019) describes failure boosting, the information an adversary derives from failing ciphertexts, and an attack on (Ring/Module)-LWE/LWR schemes that combines the two, which supports the note."
     },
     {
       "catalogId": "EP2021-0216",

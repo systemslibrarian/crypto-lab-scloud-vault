@@ -122,4 +122,6 @@ The research papers and specifications behind this lab: where each construction 
 
 <!-- END GENERATED RELATED DEMOS -->
 
+Also in Frodo Vault: the [MAMBA-Frost panels](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-error-panel), a third plain-LWE KEM whose error comes from public dithered quantization instead of sampled noise, shown beside Frodo's sampled-error histogram; and the [MAMBA-Frost conformance check](https://systemslibrarian.github.io/crypto-lab-frodo-vault/#frost-conformance), which runs the NGCC kem-20 submission's own code in the browser and compares it with the official test vectors and the authors' deployment builds.
+
 The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
