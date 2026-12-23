@@ -56,26 +56,25 @@ export function initNav(): void {
   });
   if (!links.size) return;
 
-  const setActive = (id: string): void => {
-    links.forEach((a, key) => {
-      if (key === id) a.setAttribute('aria-current', 'true');
+  // The strip underlines the exhibit being read: the last one whose top has passed just
+  // under the sticky top bar, where a strip link lands it (short, collapsed ones included).
+  let frame = 0;
+  const markCurrent = (): void => {
+    frame = 0;
+    let current = '';
+    links.forEach((_, id) => {
+      const target = document.getElementById(id);
+      if (target && target.getBoundingClientRect().top <= 96) current = id;
+    });
+    links.forEach((a, id) => {
+      if (id === current) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
   };
-
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('.exhibit'));
-  if (!('IntersectionObserver' in window)) return;
-
-  const visible = new Map<string, number>();
-  const obs = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0);
-    }
-    // pick the section with the greatest visible ratio
-    let bestId = ''; let best = 0;
-    visible.forEach((ratio, id) => { if (ratio > best) { best = ratio; bestId = id; } });
-    if (bestId) setActive(bestId);
-  }, { rootMargin: '-15% 0px -55% 0px', threshold: [0, 0.25, 0.5, 1] });
-
-  sections.forEach(s => obs.observe(s));
+  const queueMark = (): void => {
+    if (!frame) frame = requestAnimationFrame(markCurrent);
+  };
+  window.addEventListener('scroll', queueMark, { passive: true });
+  window.addEventListener('resize', queueMark, { passive: true });
+  markCurrent();
 }
